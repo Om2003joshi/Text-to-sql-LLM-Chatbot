@@ -1,0 +1,357 @@
+# LLM Powered SQL Agent - Progress
+
+## Project Goal
+
+Build a production-ready LLM Powered SQL Agent using:
+
+- FastAPI
+- PostgreSQL
+- SQLAlchemy
+- LangChain
+- LangGraph
+- Gemini/OpenAI LLM
+- Pandas
+- Docker (later)
+- Streamlit/React (later)
+
+The agent should allow users to upload CSV/Excel files, automatically create PostgreSQL tables, and answer natural language questions by generating SQL queries.
+
+---
+
+# Tech Stack
+
+Backend
+- FastAPI
+- Python 3.12
+- uv package manager
+
+Database
+- PostgreSQL 18
+- SQLAlchemy
+- psycopg3
+
+Configuration
+- python-dotenv
+- pydantic-settings
+
+Future
+- LangChain
+- LangGraph
+- Gemini
+- Pandas
+- Alembic
+- Docker
+
+---
+
+# Folder Structure
+
+app/
+│
+├── agent/
+├── api/
+├── core/
+│   ├── config.py
+│   └── database.py
+├── ingestion/
+├── tools/
+├── utils/
+│
+├── main.py
+│
+tests/
+uploads/
+.env
+
+---
+
+# Completed
+
+## 1. Project Setup
+
+- Created project using uv
+- Virtual environment created
+- Installed dependencies
+- FastAPI working
+- Uvicorn working
+
+---
+
+## 2. PostgreSQL
+
+Installed
+
+- PostgreSQL 18
+- pgAdmin 4
+
+Created database
+
+llm_sql_agent
+
+---
+
+## 3. Configuration
+
+Created
+
+app/core/config.py
+
+using
+
+BaseSettings
+
+Configuration comes from
+
+.env
+
+Variables
+
+DB_HOST
+DB_PORT
+DB_NAME
+DB_USER
+DB_PASSWORD
+
+---
+
+## 4. Database Engine
+
+Created
+
+app/core/database.py
+
+Responsibilities
+
+- Build DATABASE_URL
+- Create SQLAlchemy Engine
+
+Current architecture
+
+.env
+↓
+
+config.py
+↓
+
+settings
+
+↓
+
+database.py
+
+↓
+
+Engine
+
+---
+
+## 5. FastAPI Structure
+
+Current folders
+
+app/
+api/
+core/
+agent/
+ingestion/
+utils/
+tools/
+
+Using APIRouter architecture instead of putting everything inside main.py.
+
+---
+
+## 6. API
+
+Created
+
+GET /
+
+Created
+
+GET /db/check
+
+Purpose
+
+Verify FastAPI can connect to PostgreSQL.
+
+---
+
+## 7. Debugging Experience
+
+Learned
+
+- Reading stack traces
+- SQLAlchemy OperationalError
+- PostgreSQL connection debugging
+- ModuleNotFoundError
+- Difference between running
+
+python database.py
+
+and
+
+uvicorn app.main:app
+
+---
+
+## 8. PostgreSQL CLI
+
+Learned
+
+Open
+
+C:\Program Files\PostgreSQL\18\bin
+
+Run
+
+.\psql.exe -U postgres
+
+Connected successfully.
+
+Changed PostgreSQL password using
+
+ALTER USER postgres WITH PASSWORD 'new_password';
+
+---
+
+## Important Lessons
+
+### Separation of Concerns
+
+config.py
+
+Only reads environment variables.
+
+database.py
+
+Only creates the database engine.
+
+main.py
+
+Only starts FastAPI.
+
+routes.py
+
+Only contains API endpoints.
+
+---
+
+### Engine
+
+Create only ONE SQLAlchemy Engine.
+
+All APIs share the same engine.
+
+---
+
+### Environment Variables
+
+Never hardcode
+
+- username
+- password
+- host
+
+Use
+
+.env
+
+---
+
+### Production Practices Learned
+
+- APIRouter
+- BaseSettings
+- SQLAlchemy Engine
+- Project Structure
+- Environment Variables
+- Debugging stack traces
+
+---
+
+# Current Issue
+
+Need to verify
+
+GET /db/check
+
+works successfully after updating PostgreSQL password.
+
+---
+
+# Next Task
+
+1. Fix /db/check if needed.
+
+2. Build CSV/Excel Upload API.
+
+Workflow
+
+Upload File
+
+↓
+
+Pandas
+
+↓
+
+Infer schema
+
+↓
+
+Create PostgreSQL tables
+
+↓
+
+Insert data
+
+↓
+
+Return success
+
+---
+
+# Future Roadmap
+
+Phase 1
+✅ FastAPI
+✅ PostgreSQL
+✅ SQLAlchemy
+⬜ CSV Upload
+⬜ Excel Upload
+
+Phase 2
+⬜ Dynamic Table Creation
+⬜ Multiple Dataset Support
+⬜ Metadata Extraction
+
+Phase 3
+⬜ LangChain
+⬜ LangGraph
+⬜ SQL Agent
+⬜ Text-to-SQL
+
+Phase 4
+⬜ Chat UI
+⬜ Streaming Responses
+⬜ Conversation Memory
+
+Phase 5
+⬜ Docker
+⬜ Deployment
+⬜ Authentication
+⬜ Multi-user Support
+
+---
+
+# Interview Topics Covered
+
+- FastAPI project architecture
+- Why APIRouter?
+- Why config.py?
+- Why database.py?
+- What is SQLAlchemy Engine?
+- Why use .env?
+- How does FastAPI connect to PostgreSQL?
+- How to debug database connection issues?
