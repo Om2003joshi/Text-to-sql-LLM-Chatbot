@@ -1,0 +1,179 @@
+{
+  "project": {
+    "name": "LLM Powered SQL Agent",
+    "goal": "Build a production-ready AI SQL Agent using FastAPI, PostgreSQL, LangGraph, Gemini, and Ollama that can answer natural language questions over uploaded CSV datasets."
+  },
+  "current_status": {
+    "completed": [
+      "Project structure created",
+      "uv package manager configured",
+      "FastAPI installed",
+      "PostgreSQL connected",
+      "SQLAlchemy configured",
+      "Environment variables configured with Pydantic Settings",
+      "Database engine created",
+      "Database schema extraction implemented using SQLAlchemy Inspector",
+      "Prompt builder implemented",
+      "Base LLM Provider abstraction created",
+      "Gemini Provider implemented",
+      "LLM Provider Factory implemented",
+      "SQLAgent implemented",
+      "SQL execution service implemented",
+      "End-to-end flow tested",
+      "Gemini successfully generates SQL",
+      "Generated SQL successfully executes on PostgreSQL"
+    ],
+    "working_flow": [
+      "Read database schema",
+      "Build prompt",
+      "Send prompt to Gemini",
+      "Receive SQL",
+      "Execute SQL",
+      "Return result"
+    ]
+  },
+  "current_directory_structure": {
+    "app": {
+      "agent": [
+        "schema.py",
+        "prompts.py",
+        "sql_agent.py",
+        "factory.py",
+        "providers/base.py",
+        "providers/gemini.py"
+      ],
+      "core": [
+        "config.py",
+        "database.py"
+      ],
+      "services": [
+        "sql_executor.py"
+      ]
+    }
+  },
+  "configuration": {
+    "database": "PostgreSQL",
+    "orm": "SQLAlchemy",
+    "llm": {
+      "current": "Gemini",
+      "future": "Ollama"
+    },
+    "framework": "FastAPI"
+  },
+  "important_decisions": {
+    "llm_provider_pattern": true,
+    "factory_pattern": true,
+    "schema_generated_dynamically": true,
+    "database_schema_not_hardcoded": true,
+    "support_multiple_llms": true,
+    "future_csv_upload": true
+  },
+  "current_problem_solved": {
+    "issue": "Gemini generated invalid SQL because PostgreSQL identifiers contained spaces.",
+    "solution": "Prompt updated to instruct Gemini to wrap every table and column name with double quotes."
+  },
+  "current_prompt_rules": [
+    "Generate only PostgreSQL SQL",
+    "Return only SQL",
+    "Quote every table name",
+    "Quote every column name",
+    "Do not explain anything"
+  ],
+  "next_major_feature": {
+    "name": "Dynamic CSV Upload",
+    "reason": "Instead of depending on one database table, the user should upload any CSV and ask questions."
+  },
+  "future_fastapi_endpoints": [
+    {
+      "endpoint": "POST /upload",
+      "purpose": "Upload CSV"
+    },
+    {
+      "endpoint": "POST /ask",
+      "purpose": "Ask natural language questions"
+    }
+  ],
+  "future_upload_flow": [
+    "User uploads CSV",
+    "FastAPI receives file",
+    "Pandas reads CSV",
+    "Clean column names",
+    "Automatically create PostgreSQL table",
+    "Insert data",
+    "Read schema",
+    "LLM generates SQL",
+    "Execute SQL",
+    "Return answer"
+  ],
+  "future_directory_structure": {
+    "app": {
+      "api": [
+        "upload.py",
+        "ask.py"
+      ],
+      "services": [
+        "csv_loader.py",
+        "sql_executor.py"
+      ],
+      "agent": [
+        "schema.py",
+        "prompts.py",
+        "sql_agent.py",
+        "factory.py",
+        "providers"
+      ]
+    }
+  },
+  "csv_loader_responsibilities": [
+    "Read uploaded CSV",
+    "Automatically clean column names",
+    "Convert spaces to snake_case",
+    "Lowercase column names",
+    "Create PostgreSQL table",
+    "Insert all records"
+  ],
+  "recommended_dataset": {
+    "current": "Sample Superstore CSV",
+    "future": "Olist E-commerce Dataset (multi-table)"
+  },
+  "architecture": {
+    "current": [
+      "User Question",
+      "Schema Extractor",
+      "Prompt Builder",
+      "Gemini",
+      "Generated SQL",
+      "SQL Executor",
+      "Results"
+    ],
+    "future": [
+      "CSV Upload",
+      "PostgreSQL",
+      "Schema Extractor",
+      "LangGraph",
+      "Gemini/Ollama",
+      "SQL Validation",
+      "Retry if SQL Fails",
+      "SQL Execution",
+      "Answer Formatter",
+      "Response"
+    ]
+  },
+  "future_langgraph_nodes": [
+    "Upload CSV",
+    "Read Schema",
+    "Build Prompt",
+    "Generate SQL",
+    "Validate SQL",
+    "Execute SQL",
+    "Retry on Error",
+    "Format Response"
+  ],
+  "important_note": {
+    "do_not_rebuild_existing_code": true,
+    "continue_from": "Dynamic CSV Upload API",
+    "first_task_next_chat": "Implement POST /upload endpoint and csv_loader.py",
+    "second_task": "Automatically create PostgreSQL table from uploaded CSV",
+    "third_task": "Connect uploaded table with existing SQL Agent"
+  }
+}
